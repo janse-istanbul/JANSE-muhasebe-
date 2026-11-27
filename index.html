@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="حسابداری">
+<title>حسابداری شخصی</title>
+<style>
+:root{--bg:#08110d;--c:#0e1a14;--c2:#132a1f;--t:#e3f1e9;--m:#7f9d8f;--b:#1c3a2c;--p:#1f9d62;--pl:#6ee7a8;--g:#6ee7a8;--r:#ff8a78;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--t);background:var(--bg);background-image:linear-gradient(rgba(110,231,168,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,168,.045) 1px,transparent 1px);background-size:26px 26px;font:15px/1.7 "Segoe UI",Tahoma,Vazirmatn,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--c);z-index:10}
+header{background:rgba(10,22,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--b);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header:after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--p),var(--pl),var(--p),transparent)}
+.w{max-width:1100px;margin:auto;padding:12px 16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:42px;height:42px;flex:none}
+.lg{line-height:1.1}.lg b{display:block;font-size:22px;letter-spacing:.32em;color:var(--pl);font-weight:800;font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
+.lg small{font-size:10px;letter-spacing:.2em;color:var(--m);direction:ltr;display:block}
+.ttl{font-size:15px;color:var(--t);padding-inline-start:12px;margin-inline-start:4px;border-inline-start:1px solid var(--b)}
+.lang{display:flex;gap:4px;direction:ltr}.lang button{background:none;border:1px solid var(--b);color:var(--m);border-radius:5px;padding:3px 10px;cursor:pointer;font:600 12px inherit;letter-spacing:.08em}
+.lang button.on{background:var(--p);color:#fff;border-color:var(--p)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--m);padding:8px 14px;border-radius:5px 5px 0 0;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{background:var(--c2);color:var(--pl);box-shadow:inset 0 -2px var(--pl)}
+h3{margin:0 0 10px;font-size:14px;color:var(--pl);letter-spacing:.04em}
+.card{background:linear-gradient(180deg,var(--c),#0b1611);border:1px solid var(--b);border-inline-start:3px solid var(--p);border-radius:6px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.grid .card{margin:0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{font-size:11px;color:var(--m);display:block;letter-spacing:.04em}
+input,select{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--b);border-radius:5px;background:#091510;color:var(--t);font:inherit;font-size:16px}
+input:focus,select:focus{outline:0;border-color:var(--pl);box-shadow:0 0 0 2px rgba(110,231,168,.18)}
+button.b{background:linear-gradient(135deg,#25b673,#0f7a4f);color:#fff;border:0;border-radius:5px;padding:10px 18px;cursor:pointer;font:600 14px inherit}
+button.s{background:none;border:1px solid var(--b);color:var(--t);border-radius:5px;padding:7px 12px;cursor:pointer;font:inherit}
+button.s:hover{border-color:var(--pl);color:var(--pl)}
+.big{font-size:22px;font-weight:700}.m{color:var(--m);font-size:12px}.g{color:var(--g)}.r{color:var(--r)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--b)}.row:last-child{border:0}
+.bar{height:6px;background:#0a1710;border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c2574a,var(--r))}
+.bar.in i{background:linear-gradient(90deg,var(--p),var(--pl))}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;overflow-x:auto}
+.chart div{flex:1;min-width:16px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.chart small{font-size:9px;color:var(--m)}
+.pair{display:flex;gap:1px;align-items:flex-end;height:120px;width:100%}.pair span{flex:1;min-height:1px;display:block}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--c2);border:1px solid var(--b);border-radius:4px;padding:2px 10px;margin:3px}.chip a{cursor:pointer;color:var(--r)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}.two .card{margin:0}
+@media(max-width:600px){.w{padding:8px 10px}.big{font-size:18px}.lg b{font-size:18px}.ttl{display:none}.two{grid-template-columns:1fr}}
+@media(min-width:1000px){.w{padding:16px 24px}.big{font-size:26px}}
+</style></head><body>
+<header><div class="w"><div class="hd"><div class="brand"><svg viewBox="0 0 48 48"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7a8"/><stop offset="1" stop-color="#0f7a4f"/></linearGradient></defs><path d="M24 3 43 14v20L24 45 5 34V14z" fill="#0a1a13" stroke="url(#lg)" stroke-width="2.2"/><path d="M29 12v15a6 6 0 0 1-6 6h-3" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/><path d="M12 17h7M12 21h4M12 25h7M12 29h4" stroke="#6ee7a8" stroke-width="1.2" opacity=".55"/></svg><div class="lg"><b>JANSE</b><small>PERSONAL LEDGER</small></div><span class="ttl" id="ttl"></span><span id="st" class="m"></span></div><div class="lang" id="lang"></div></div>
+<nav id="nav"></nav></div></header>
+<main class="w" id="app"></main>
+<script>
+const K='hesab_v1';
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!db)db={accounts:[{id:1,name:'کیف پول',type:'نقد',init:0}],exp:['خوراک','حمل‌ونقل','مسکن','قبوض','سلامت','تفریح','خرید','آموزش','سایر'],inc:['حقوق','فروش','هدیه','سود بانکی','سایر'],pays:['نقد','کارت','کارت‌به‌کارت','اینترنتی','چک'],tx:[],seq:10};
+let cdoc=null,pushT=null;
+let lastSt='';function setSt(t){lastSt=t;const e=$('st');if(e)e.textContent=L(t)}
+function save(){db.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}push()}
+function push(){if(!cdoc)return;clearTimeout(pushT);setSt('در حال ذخیره...');pushT=setTimeout(()=>{cdoc.set({json:JSON.stringify(db),ts:db.ts}).then(()=>setSt('☁️ همگام‌شده')).catch(()=>setSt('⚠️ خطا در همگام‌سازی'))},500)}
+async function initSync(){try{const c=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();if(!c||!id){setSt('فقط ذخیره‌ی محلی');return}
+cdoc=c.collection('data/users/'+id).doc('ledger');
+cdoc.onSnapshot(sn=>{if(sn.exists){const r=sn.data(),rt=r.ts||0,lt=db.ts||0;if(rt>lt){db=JSON.parse(r.json);try{localStorage.setItem(K,r.json)}catch(e){}draw();setSt('☁️ همگام‌شده')}else if(rt<lt)push();else setSt('☁️ همگام‌شده')}else if(db.tx.length||db.ts)push();else setSt('☁️ متصل')},()=>setSt('⚠️ خطا در همگام‌سازی'))}catch(e){setSt('فقط ذخیره‌ی محلی')}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=s=>lang=='fa'?String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(s);
+const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬،]/g,'');
+const fmt=n=>Math.round(n).toLocaleString(lang=='fa'?'fa-IR':lang=='tr'?'tr-TR':'en-US');
+const p2=n=>String(n).padStart(2,'0');
+const MNS={fa:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],lat:['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand']};let MN=MNS.fa;
+const div=(a,b)=>~~(a/b);
+function g2j(gy,gm,gd){const g=[0,31,59,90,120,151,181,212,243,273,304,334];const y2=gm>2?gy+1:gy;let d=355666+365*gy+div(y2+3,4)-div(y2+99,100)+div(y2+399,400)+gd+g[gm-1];let jy=-1595+33*div(d,12053);d%=12053;jy+=4*div(d,1461);d%=1461;if(d>365){jy+=div(d-1,365);d=(d-1)%365}const jm=d<186?1+div(d,31):7+div(d-186,30);const jd=1+(d<186?d%31:(d-186)%30);return[jy,jm,jd]}
+function j2g(jy,jm,jd){jy+=1595;let d=-355668+365*jy+div(jy,33)*8+div(jy%33+3,4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);let gy=400*div(d,146097);d%=146097;if(d>36524){gy+=100*div(--d,36524);d%=36524;if(d>=365)d++}gy+=4*div(d,1461);d%=1461;if(d>365){gy+=div(d-1,365);d=(d-1)%365}let gd=d+1;const s=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm;for(gm=0;gm<13&&gd>s[gm];gm++)gd-=s[gm];return[gy,gm,gd]}
+const jk=(y,m,d)=>y+'-'+p2(m)+'-'+p2(d);
+const dKey=D=>jk(...g2j(D.getFullYear(),D.getMonth()+1,D.getDate()));
+const kDate=k=>{const[y,m,d]=k.split('-').map(Number);const g=j2g(y,m,d);return new Date(g[0],g[1]-1,g[2],12)};
+const today=()=>dKey(new Date());
+const showD=k=>fa(k.replace(/-/g,'/'));
+const parseD=s=>{const a=en(s).trim().split(/[\/\-.]/).map(Number);if(a.length!=3||a.some(isNaN)||a[1]<1||a[1]>12||a[2]<1||a[2]>31)return null;if(a[0]<100)a[0]+=1400;return jk(a[0],a[1],a[2])};
+const mLen=(y,m)=>m<=6?31:m<=11?30:(g2j(...j2g(y,12,30))[1]==12?30:29);
+
+const D={"خانه": {"tr": "Ana Sayfa", "en": "Home"}, "تراکنش‌ها": {"tr": "İşlemler", "en": "Transactions"}, "گزارش‌ها": {"tr": "Raporlar", "en": "Reports"}, "حساب‌ها و تعاریف": {"tr": "Hesaplar ve Tanımlar", "en": "Accounts & Setup"}, "پشتیبان": {"tr": "Yedek", "en": "Backup"}, "حسابداری شخصی": {"tr": "Kişisel Muhasebe", "en": "Personal Accounting"}, "موجودی کل": {"tr": "Toplam Bakiye", "en": "Total Balance"}, "دریافتی این ماه": {"tr": "Bu Ay Gelir", "en": "Income This Month"}, "هزینه این ماه": {"tr": "Bu Ay Gider", "en": "Spending This Month"}, "حساب‌ها": {"tr": "Hesaplar", "en": "Accounts"}, "آخرین تراکنش‌ها": {"tr": "Son İşlemler", "en": "Recent Transactions"}, "هنوز تراکنشی ثبت نشده. از تب «تراکنش‌ها» شروع کنید.": {"tr": "Henüz işlem yok. «İşlemler» sekmesinden başlayın.", "en": "No transactions yet. Start from the “Transactions” tab."}, "ویرایش تراکنش": {"tr": "İşlemi Düzenle", "en": "Edit Transaction"}, "ثبت تراکنش جدید": {"tr": "Yeni İşlem Ekle", "en": "New Transaction"}, "نوع": {"tr": "Tür", "en": "Type"}, "هزینه (پرداخت)": {"tr": "Gider (Ödeme)", "en": "Expense (Payment)"}, "دریافتی": {"tr": "Gelir", "en": "Income"}, "مبلغ": {"tr": "Tutar", "en": "Amount"}, "تاریخ شمسی (سال/ماه/روز)": {"tr": "Şemsi (Celali) tarih (yıl/ay/gün)", "en": "Jalali date (year/month/day)"}, "حساب / بانک": {"tr": "Hesap / Banka", "en": "Account / Bank"}, "دسته / نوع": {"tr": "Kategori / Tür", "en": "Category / Type"}, "روش پرداخت/دریافت": {"tr": "Ödeme/Tahsilat Yöntemi", "en": "Payment / Receipt Method"}, "توضیحات": {"tr": "Açıklama", "en": "Notes"}, "ذخیره تغییرات": {"tr": "Değişiklikleri Kaydet", "en": "Save Changes"}, "ثبت": {"tr": "Kaydet", "en": "Save"}, "انصراف": {"tr": "İptal", "en": "Cancel"}, "فهرست": {"tr": "Liste", "en": "List"}, "جستجو...": {"tr": "Ara...", "en": "Search..."}, "همه حساب‌ها": {"tr": "Tüm hesaplar", "en": "All accounts"}, "هزینه + دریافتی": {"tr": "Gider + Gelir", "en": "Expenses + Income"}, "فقط هزینه": {"tr": "Sadece gider", "en": "Expenses only"}, "فقط دریافتی": {"tr": "Sadece gelir", "en": "Income only"}, "موردی نیست.": {"tr": "Kayıt yok.", "en": "Nothing here."}, "ویرایش": {"tr": "Düzenle", "en": "Edit"}, "حذف": {"tr": "Sil", "en": "Delete"}, "‹ قبلی": {"tr": "‹ Önceki", "en": "‹ Prev"}, "بعدی ›": {"tr": "Sonraki ›", "en": "Next ›"}, "هفتگی": {"tr": "Haftalık", "en": "Weekly"}, "ماهانه": {"tr": "Aylık", "en": "Monthly"}, "سالانه": {"tr": "Yıllık", "en": "Yearly"}, "هزینه": {"tr": "Gider", "en": "Expense"}, "مانده (دریافتی − هزینه)": {"tr": "Net (Gelir − Gider)", "en": "Net (Income − Expense)"}, "نمودار (سبز: دریافتی، قرمز: هزینه)": {"tr": "Grafik (yeşil: gelir, kırmızı: gider)", "en": "Chart (green: income, red: expense)"}, "هزینه‌ها بر اساس دسته": {"tr": "Kategoriye Göre Giderler", "en": "Expenses by Category"}, "دریافتی‌ها بر اساس نوع": {"tr": "Türe Göre Gelirler", "en": "Income by Type"}, "داده‌ای نیست.": {"tr": "Veri yok.", "en": "No data."}, "بیشترین": {"tr": "En yüksek", "en": "Highest"}, "کمترین": {"tr": "En düşük", "en": "Lowest"}, "۵ هزینه‌ی بزرگ": {"tr": "En Büyük 5 Gider", "en": "Top 5 Largest Expenses"}, "۵ هزینه‌ی کوچک": {"tr": "En Küçük 5 Gider", "en": "Top 5 Smallest Expenses"}, "هزینه بر اساس روش پرداخت": {"tr": "Ödeme Yöntemine Göre Gider", "en": "Expenses by Payment Method"}, "هفته": {"tr": "Hafta", "en": "Week"}, "سال": {"tr": "Yıl", "en": "Year"}, "حساب‌ها / بانک‌ها": {"tr": "Hesaplar / Bankalar", "en": "Accounts / Banks"}, "موجودی اولیه": {"tr": "Açılış bakiyesi", "en": "Opening balance"}, "نام (مثلاً بانک ملت)": {"tr": "Ad (ör. Mellat Bankası)", "en": "Name (e.g. Mellat Bank)"}, "بانک": {"tr": "Banka", "en": "Bank"}, "نقد": {"tr": "Nakit", "en": "Cash"}, "کارت": {"tr": "Kart", "en": "Card"}, "سایر": {"tr": "Diğer", "en": "Other"}, "افزودن حساب": {"tr": "Hesap Ekle", "en": "Add Account"}, "دسته‌های هزینه": {"tr": "Gider Kategorileri", "en": "Expense Categories"}, "انواع دریافتی": {"tr": "Gelir Türleri", "en": "Income Types"}, "روش‌های پرداخت": {"tr": "Ödeme Yöntemleri", "en": "Payment Methods"}, "دسته جدید": {"tr": "Yeni kategori", "en": "New category"}, "نوع جدید": {"tr": "Yeni tür", "en": "New type"}, "روش جدید": {"tr": "Yeni yöntem", "en": "New method"}, "افزودن": {"tr": "Ekle", "en": "Add"}, "پشتیبان‌گیری": {"tr": "Yedekleme", "en": "Backup"}, "اطلاعات روی همین دستگاه و (با ورود به حساب کاربری Claude) به‌صورت خودکار روی همه‌ی دستگاه‌های شما همگام می‌شود. با این حال گاهی پشتیبان بگیرید.": {"tr": "Veriler bu cihazda saklanır ve (Claude hesabınızla giriş yapınca) tüm cihazlarınızla otomatik eşitlenir. Yine de ara sıra yedek alın.", "en": "Data is stored on this device and (when signed in to your Claude account) syncs automatically across all your devices. Still, take a backup now and then."}, "دانلود پشتیبان (JSON)": {"tr": "Yedeği indir (JSON)", "en": "Download backup (JSON)"}, "خروجی اکسل (CSV)": {"tr": "Excel çıktısı (CSV)", "en": "Excel export (CSV)"}, "بازیابی از فایل پشتیبان": {"tr": "Yedek dosyasından geri yükle", "en": "Restore from backup file"}, "پاک کردن همه اطلاعات": {"tr": "Tüm verileri sil", "en": "Erase all data"}, "خوراک": {"tr": "Yiyecek", "en": "Food"}, "حمل‌ونقل": {"tr": "Ulaşım", "en": "Transport"}, "مسکن": {"tr": "Konut", "en": "Housing"}, "قبوض": {"tr": "Faturalar", "en": "Bills"}, "سلامت": {"tr": "Sağlık", "en": "Health"}, "تفریح": {"tr": "Eğlence", "en": "Leisure"}, "خرید": {"tr": "Alışveriş", "en": "Shopping"}, "آموزش": {"tr": "Eğitim", "en": "Education"}, "حقوق": {"tr": "Maaş", "en": "Salary"}, "فروش": {"tr": "Satış", "en": "Sales"}, "هدیه": {"tr": "Hediye", "en": "Gift"}, "سود بانکی": {"tr": "Banka faizi", "en": "Bank interest"}, "کارت‌به‌کارت": {"tr": "Karttan karta", "en": "Card-to-card"}, "اینترنتی": {"tr": "Online", "en": "Online"}, "چک": {"tr": "Çek", "en": "Cheque"}, "کیف پول": {"tr": "Cüzdan", "en": "Wallet"}, "ش": {"tr": "Cmt", "en": "Sat"}, "ی": {"tr": "Paz", "en": "Sun"}, "د": {"tr": "Pzt", "en": "Mon"}, "س": {"tr": "Sal", "en": "Tue"}, "چ": {"tr": "Çar", "en": "Wed"}, "پ": {"tr": "Per", "en": "Thu"}, "ج": {"tr": "Cum", "en": "Fri"}, "تاریخ": {"tr": "Tarih", "en": "Date"}, "حساب": {"tr": "Hesap", "en": "Account"}, "دسته": {"tr": "Kategori", "en": "Category"}, "روش": {"tr": "Yöntem", "en": "Method"}, "در حال ذخیره...": {"tr": "Kaydediliyor...", "en": "Saving..."}, "☁️ همگام‌شده": {"tr": "☁️ Eşitlendi", "en": "☁️ Synced"}, "⚠️ خطا در همگام‌سازی": {"tr": "⚠️ Eşitleme hatası", "en": "⚠️ Sync error"}, "فقط ذخیره‌ی محلی": {"tr": "Yalnızca yerel kayıt", "en": "Local storage only"}, "☁️ متصل": {"tr": "☁️ Bağlı", "en": "☁️ Connected"}, "مبلغ را درست وارد کنید": {"tr": "Tutarı doğru girin", "en": "Enter a valid amount"}, "تاریخ را مثل ۱۴۰۵/۰۳/۱۵ وارد کنید": {"tr": "Tarihi 1405/03/15 gibi girin", "en": "Enter the date like 1405/03/15"}, "این حساب تراکنش دارد؛ ابتدا تراکنش‌ها را حذف یا ویرایش کنید.": {"tr": "Bu hesapta işlem var; önce işlemleri silin veya düzenleyin.", "en": "This account has transactions; delete or edit them first."}, "حذف شود؟": {"tr": "Silinsin mi?", "en": "Delete this?"}, "همه‌ی اطلاعات پاک شود؟": {"tr": "Tüm veriler silinsin mi?", "en": "Erase all data?"}, "بازیابی شد": {"tr": "Geri yüklendi", "en": "Restored"}, "فایل معتبر نیست": {"tr": "Geçersiz dosya", "en": "Invalid file"}};
+let lang='fa';try{lang=localStorage.getItem('hesab_lang')||'fa'}catch(e){}
+const L=x=>lang=='fa'?x:(D[x]&&D[x][lang])||x;
+function xl(root){if(lang=='fa')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&D[t])n.nodeValue=n.nodeValue.replace(t,L(t))}root.querySelectorAll('[placeholder]').forEach(e=>{const p=e.getAttribute('placeholder');if(D[p])e.setAttribute('placeholder',L(p))})}
+const _al=window.alert.bind(window),_co=window.confirm.bind(window);window.alert=m=>_al(L(m));window.confirm=m=>_co(L(m));
+function setLang(l){lang=l;try{localStorage.setItem('hesab_lang',l)}catch(e){}MN=l=='fa'?MNS.fa:MNS.lat;applyLang();draw()}
+function applyLang(){const h=document.documentElement;h.lang=lang;h.dir=lang=='fa'?'rtl':'ltr';MN=lang=='fa'?MNS.fa:MNS.lat;$('ttl').textContent=L('حسابداری شخصی');document.title='JANSE · '+L('حسابداری شخصی');setSt(lastSt);$('lang').innerHTML=[['fa','فا'],['tr','TR'],['en','EN']].map(([k,v])=>`<button class="${k==lang?'on':''}" onclick="setLang('${k}')">${v}</button>`).join('')}
+let tab='dash',edit=null,rp={mode:'m',off:0},flt={q:'',acc:'',t:''};
+const TABS={dash:'خانه',tx:'تراکنش‌ها',rep:'گزارش‌ها',def:'حساب‌ها و تعاریف',bak:'پشتیبان'};
+const nm=(id)=>(db.accounts.find(a=>a.id==id)||{name:'—'}).name;
+const bal=a=>db.tx.filter(x=>x.acc==a.id).reduce((s,x)=>s+(x.t=='i'?x.amt:-x.amt),+a.init||0);
+const sum=(l,t)=>l.filter(x=>x.t==t).reduce((s,x)=>s+x.amt,0);
+
+function go(t){tab=t;draw()}
+function draw(){$('nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${v}</button>`).join('');$('app').innerHTML=V[tab]();if(tab=='tx')fillCats();xl($('nav'));xl($('app'))}
+
+function txRow(x){return`<div class="row"><div><b>${esc(x.cat)}</b> <span class="m">${esc(nm(x.acc))} · ${esc(L(x.pay))} · ${showD(x.date)}</span><div class="m">${esc(x.note)}</div></div><div style="text-align:end;white-space:nowrap"><b class="${x.t=='i'?'g':'r'}">${x.t=='i'?'+':'−'}${fmt(x.amt)}</b>${tab=='tx'?`<div><a class="m" style="cursor:pointer" onclick="ed(${x.id})">ویرایش</a> · <a class="m r" style="cursor:pointer" onclick="del(${x.id})">حذف</a></div>`:''}</div></div>`}
+
+const V={
+dash(){const m=today().slice(0,7),l=db.tx.filter(x=>x.date.startsWith(m)),tot=db.accounts.reduce((s,a)=>s+bal(a),0);
+return`<div class="grid" style="margin-bottom:12px"><div class="card"><div class="m">موجودی کل</div><div class="big">${fmt(tot)}</div></div><div class="card"><div class="m">دریافتی این ماه</div><div class="big g">${fmt(sum(l,'i'))}</div></div><div class="card"><div class="m">هزینه این ماه</div><div class="big r">${fmt(sum(l,'e'))}</div></div></div>
+<div class="card"><h3>حساب‌ها</h3>${db.accounts.map(a=>`<div class="row"><span>${esc(a.name)} <span class="m">(${esc(L(a.type))})</span></span><b>${fmt(bal(a))}</b></div>`).join('')}</div>
+<div class="card"><h3>آخرین تراکنش‌ها</h3>${[...db.tx].sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:b.id-a.id).slice(0,6).map(txRow).join('')||'<div class="m">هنوز تراکنشی ثبت نشده. از تب «تراکنش‌ها» شروع کنید.</div>'}</div>`},
+
+tx(){const e=db.tx.find(x=>x.id==edit)||{t:'e',date:today(),acc:db.accounts[0]?.id,pay:db.pays[0],amt:'',note:''};
+const o=(a,s)=>a.map(v=>`<option value="${esc(v)}" ${v==s?'selected':''}>${esc(v)}</option>`).join('');
+let l=db.tx.filter(x=>(!flt.acc||x.acc==flt.acc)&&(!flt.t||x.t==flt.t)&&(!flt.q||(x.cat+x.note+x.pay).includes(flt.q))).sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:b.id-a.id);
+return`<div class="card"><h3>${edit?'ویرایش تراکنش':'ثبت تراکنش جدید'}</h3><div class="f">
+<div><label>نوع</label><select id="f-t" onchange="fillCats()"><option value="e" ${e.t=='e'?'selected':''}>هزینه (پرداخت)</option><option value="i" ${e.t=='i'?'selected':''}>دریافتی</option></select></div>
+<div><label>مبلغ</label><input id="f-a" inputmode="numeric" value="${e.amt?fa(e.amt):''}"></div>
+<div><label>تاریخ شمسی (سال/ماه/روز)</label><input id="f-d" value="${showD(e.date)}"></div>
+<div><label>حساب / بانک</label><select id="f-ac">${db.accounts.map(a=>`<option value="${a.id}" ${a.id==e.acc?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>
+<div><label>دسته / نوع</label><select id="f-c"></select></div>
+<div><label>روش پرداخت/دریافت</label><select id="f-p">${o(db.pays,e.pay)}</select></div>
+<div><label>توضیحات</label><input id="f-n" value="${esc(e.note)}"></div></div>
+<p><button class="b" onclick="addTx()">${edit?'ذخیره تغییرات':'ثبت'}</button> ${edit?'<button class="s" onclick="edit=null;draw()">انصراف</button>':''}</p><input type="hidden" id="f-cc" value="${esc(e.cat||'')}"></div>
+<div class="card"><h3>فهرست</h3><div class="f" style="margin-bottom:8px"><input placeholder="جستجو..." value="${esc(flt.q)}" onchange="flt.q=this.value;draw()"><select onchange="flt.acc=this.value;draw()"><option value="">همه حساب‌ها</option>${db.accounts.map(a=>`<option value="${a.id}" ${flt.acc==a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select><select onchange="flt.t=this.value;draw()"><option value="">هزینه + دریافتی</option><option value="e" ${flt.t=='e'?'selected':''}>فقط هزینه</option><option value="i" ${flt.t=='i'?'selected':''}>فقط دریافتی</option></select></div>${l.map(txRow).join('')||'<div class="m">موردی نیست.</div>'}</div>`},
+
+rep(){const r=period(),l=db.tx.filter(x=>x.date>=r.from&&x.date<=r.to),ex=l.filter(x=>x.t=='e'),inc=l.filter(x=>x.t=='i');
+const grp=(a)=>{const m={};a.forEach(x=>m[x.cat]=(m[x.cat]||0)+x.amt);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const ge=grp(ex),gi=grp(inc),te=sum(l,'e'),ti=sum(l,'i');
+const bk=r.buckets.map(b=>({l:b.l,i:sum(l.filter(x=>x.date.startsWith(b.k)),'i'),e:sum(l.filter(x=>x.date.startsWith(b.k)),'e')}));const mx=Math.max(1,...bk.map(b=>Math.max(b.i,b.e)));
+const lst=(g,t,c)=>g.map(([k,v])=>`<div style="margin-bottom:8px"><div class="row" style="border:0;padding:0"><span>${esc(k)}</span><span>${fmt(v)} <span class="m">(${fa(Math.round(v*100/(t||1)))}${lang=='fa'?'٪':'%'})</span></span></div><div class="bar ${c}"><i style="width:${v*100/(g[0][1]||1)}%"></i></div></div>`).join('')||'<div class="m">داده‌ای نیست.</div>';
+const sorted=[...ex].sort((a,b)=>b.amt-a.amt);
+return`<div class="card"><div class="row" style="border:0"><div><button class="s" onclick="rp.off--;draw()">‹ قبلی</button> <button class="s" onclick="rp.off++;draw()">بعدی ›</button></div><b>${r.label}</b><select style="width:auto" onchange="rp.mode=this.value;rp.off=0;draw()"><option value="w" ${rp.mode=='w'?'selected':''}>هفتگی</option><option value="m" ${rp.mode=='m'?'selected':''}>ماهانه</option><option value="y" ${rp.mode=='y'?'selected':''}>سالانه</option></select></div></div>
+<div class="grid" style="margin-bottom:12px"><div class="card"><div class="m">دریافتی</div><div class="big g">${fmt(ti)}</div></div><div class="card"><div class="m">هزینه</div><div class="big r">${fmt(te)}</div></div><div class="card"><div class="m">مانده (دریافتی − هزینه)</div><div class="big ${ti-te<0?'r':'g'}">${fmt(ti-te)}</div></div></div>
+<div class="card"><h3>نمودار (سبز: دریافتی، قرمز: هزینه)</h3><div class="chart">${bk.map(b=>`<div><div class="pair"><span style="background:var(--g);height:${b.i*100/mx}%"></span><span style="background:var(--r);height:${b.e*100/mx}%"></span></div><small>${b.l}</small></div>`).join('')}</div></div>
+<div class="two"><div class="card"><h3>هزینه‌ها بر اساس دسته</h3>${lst(ge,te,'')}${ge.length?`<p class="m">${L('بیشترین')}: <b>${esc(ge[0][0])}</b> · ${L('کمترین')}: <b>${esc(ge[ge.length-1][0])}</b></p>`:''}</div>
+<div class="card"><h3>دریافتی‌ها بر اساس نوع</h3>${lst(gi,ti,'in')}</div></div>
+<div class="two"><div class="card"><h3>۵ هزینه‌ی بزرگ</h3>${sorted.slice(0,5).map(txRow).join('')||'<div class="m">—</div>'}</div>
+<div class="card"><h3>۵ هزینه‌ی کوچک</h3>${sorted.slice(-5).reverse().map(txRow).join('')||'<div class="m">—</div>'}</div></div>
+<div class="card"><h3>هزینه بر اساس روش پرداخت</h3>${lst(Object.entries(ex.reduce((m,x)=>(m[x.pay]=(m[x.pay]||0)+x.amt,m),{})).sort((a,b)=>b[1]-a[1]),te,'')}</div>`},
+
+def(){const chips=(k)=>db[k].map((v,i)=>`<span class="chip">${esc(v)} <a onclick="rmL('${k}',${i})">✕</a></span>`).join('');
+const add=(k,ph)=>`<p><input id="n-${k}" placeholder="${ph}" style="width:60%"> <button class="s" onclick="addL('${k}')">افزودن</button></p>`;
+return`<div class="card"><h3>حساب‌ها / بانک‌ها</h3>${db.accounts.map(a=>`<div class="row"><span>${esc(a.name)} <span class="m">(${esc(L(a.type))}) · ${L('موجودی اولیه')} ${fmt(a.init)}</span></span><button class="s" onclick="rmAcc(${a.id})">حذف</button></div>`).join('')}
+<div class="f" style="margin-top:10px"><div><label>نام (مثلاً بانک ملت)</label><input id="a-n"></div><div><label>نوع</label><select id="a-t"><option value="بانک">بانک</option><option value="نقد">نقد</option><option value="کارت">کارت</option><option value="سایر">سایر</option></select></div><div><label>موجودی اولیه</label><input id="a-i" inputmode="numeric" value="۰"></div></div><p><button class="b" onclick="addAcc()">افزودن حساب</button></p></div>
+<div class="two"><div class="card"><h3>دسته‌های هزینه</h3>${chips('exp')}${add('exp','دسته جدید')}</div><div class="card"><h3>انواع دریافتی</h3>${chips('inc')}${add('inc','نوع جدید')}</div></div>
+<div class="card"><h3>روش‌های پرداخت</h3>${chips('pays')}${add('pays','روش جدید')}</div>`},
+
+bak(){return`<div class="card"><h3>پشتیبان‌گیری</h3><p class="m">اطلاعات روی همین دستگاه و (با ورود به حساب کاربری Claude) به‌صورت خودکار روی همه‌ی دستگاه‌های شما همگام می‌شود. با این حال گاهی پشتیبان بگیرید.</p>
+<p><button class="b" onclick="expJ()">دانلود پشتیبان (JSON)</button> <button class="s" onclick="expC()">خروجی اکسل (CSV)</button></p>
+<p><label>بازیابی از فایل پشتیبان</label><input type="file" accept=".json" onchange="impJ(this)"></p>
+<p><button class="s r" onclick="if(confirm('همه‌ی اطلاعات پاک شود؟')){localStorage.removeItem(K);location.reload()}">پاک کردن همه اطلاعات</button></p></div>`}};
+
+function period(){const t=new Date();
+if(rp.mode=='w'){const d=new Date(t);d.setDate(d.getDate()+7*rp.off-((d.getDay()+1)%7));const ks=[];for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()+i);ks.push(dKey(x))}
+const W=['ش','ی','د','س','چ','پ','ج'];return{from:ks[0],to:ks[6],label:L('هفته')+' '+showD(ks[0])+' → '+showD(ks[6]),buckets:ks.map((k,i)=>({k,l:W[i]}))}}
+let[y,m]=g2j(t.getFullYear(),t.getMonth()+1,t.getDate());
+if(rp.mode=='m'){m+=rp.off;while(m>12){m-=12;y++}while(m<1){m+=12;y--}const n=mLen(y,m);return{from:jk(y,m,1),to:jk(y,m,n),label:MN[m-1]+' '+fa(y),buckets:Array.from({length:n},(_,i)=>({k:jk(y,m,i+1),l:fa(i+1)}))}}
+y+=rp.off;return{from:y+'-01-01',to:y+'-12-31',label:L('سال')+' '+fa(y),buckets:MN.map((n,i)=>({k:y+'-'+p2(i+1),l:n.slice(0,4)}))}}
+
+function fillCats(){const s=$('f-t');if(!s)return;const l=s.value=='e'?db.exp:db.inc,c=$('f-cc').value;$('f-c').innerHTML=l.map(v=>`<option value="${esc(v)}" ${v==c?'selected':''}>${esc(v)}</option>`).join('')}
+function addTx(){const a=parseFloat(en($('f-a').value)),d=parseD($('f-d').value);if(!(a>0))return alert('مبلغ را درست وارد کنید');if(!d)return alert('تاریخ را مثل ۱۴۰۵/۰۳/۱۵ وارد کنید');
+const o={t:$('f-t').value,amt:a,date:d,acc:+$('f-ac').value,cat:$('f-c').value,pay:$('f-p').value,note:$('f-n').value};
+if(edit){Object.assign(db.tx.find(x=>x.id==edit),o);edit=null}else db.tx.push({id:db.seq++,...o});save();draw()}
+function ed(id){edit=id;draw();scrollTo(0,0)}
+function del(id){if(confirm('حذف شود؟')){db.tx=db.tx.filter(x=>x.id!=id);save();draw()}}
+function addAcc(){const n=$('a-n').value.trim();if(!n)return;db.accounts.push({id:db.seq++,name:n,type:$('a-t').value,init:parseFloat(en($('a-i').value))||0});save();draw()}
+function rmAcc(id){if(db.tx.some(x=>x.acc==id))return alert('این حساب تراکنش دارد؛ ابتدا تراکنش‌ها را حذف یا ویرایش کنید.');db.accounts=db.accounts.filter(a=>a.id!=id);save();draw()}
+function addL(k){const v=$('n-'+k).value.trim();if(v&&!db[k].includes(v)){db[k].push(v);save();draw()}}
+function rmL(k,i){db[k].splice(i,1);save();draw()}
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()}
+function expJ(){dl('hesab-backup-'+today()+'.json',JSON.stringify(db),'application/json')}
+function expC(){const r=[['تاریخ','نوع','مبلغ','حساب','دسته','روش','توضیحات'].map(L)].concat(db.tx.map(x=>[x.date,L(x.t=='i'?'دریافتی':'هزینه'),x.amt,nm(x.acc),x.cat,x.pay,x.note]));dl('transactions.csv','\ufeff'+r.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function impJ(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.tx||!d.accounts)throw 0;db=d;save();alert('بازیابی شد');draw()}catch(e){alert('فایل معتبر نیست')}};r.readAsText(f)}
+applyLang();draw();initSync();
+</script></body></html>
